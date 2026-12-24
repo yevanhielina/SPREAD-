@@ -1,0 +1,411 @@
+/* ===== VARIABLES ===== */
+$black: #0a0a0a;
+$white: #fff;
+$radius: 24px;
+$font-display: "Unbounded", sans-serif;
+$font-script: "The Nautigal", cursive;
+$bp-tablet: 900px;
+
+/* ===== MIXIN ===== */
+@mixin mobile {
+  @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;700;900&family=The+Nautigal&display=swap");
+
+/* ===== BASE ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: $font-display;
+  color: $black;
+  background: $white;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== HEADER ===== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba($white, 0.92);
+  backdrop-filter: blur(10px);
+
+  &__inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  &__logo {
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+  }
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  &__link {
+    font-size: 14px;
+    font-weight: 500;
+    transition: opacity 0.2s;
+    &:hover {
+      opacity: 0.5;
+    }
+  }
+  &__btn {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 20px;
+    background: $black;
+    color: $white;
+    border-radius: 100px;
+    transition: transform 0.2s;
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+  &__burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    span {
+      width: 28px;
+      height: 2px;
+      background: $black;
+      transition: 0.3s;
+    }
+  }
+  &.nav-open &__nav {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: $white;
+    padding: 40px 20px;
+    gap: 24px;
+    border-top: 1px solid #eee;
+  }
+  @include mobile {
+    &__nav {
+      display: none;
+    }
+    &__burger {
+      display: flex;
+    }
+    &__inner {
+      padding: 16px 20px;
+    }
+  }
+}
+
+/* ===== HERO ===== */
+.hero {
+  padding: 140px 40px 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+  &__title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 0.85;
+  }
+  &__the {
+    font-family: $font-script;
+    font-size: clamp(80px, 12vw, 170px);
+    margin-left: 50px;
+    margin-bottom: -40px;
+    position: relative;
+    z-index: 2;
+  }
+  &__spread {
+    width: 100%;
+    height: auto;
+  }
+  &__desc {
+    max-width: 720px;
+    margin: 50px auto 0;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.6;
+    strong {
+      font-weight: 700;
+    }
+  }
+  @include mobile {
+    padding: 100px 20px 40px;
+  }
+}
+
+/* ===== PRESS ===== */
+.press {
+  padding: 36px 40px;
+  border-top: 1px solid $black;
+  border-bottom: 1px solid $black;
+  max-width: 1400px;
+  margin: 0 auto;
+  &__img {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    height: auto;
+  }
+  @include mobile {
+    padding: 28px 20px;
+  }
+}
+
+/* ===== ISSUES ===== */
+.issues {
+  padding: 80px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  &__title {
+    font-weight: 900;
+    font-size: clamp(48px, 8vw, 96px);
+    text-align: center;
+    line-height: 1;
+    margin-bottom: 50px;
+  }
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    grid-template-areas: "a3 a4 a7 a8" "a1 a2 a5 a6";
+  }
+  @include mobile {
+    padding: 60px 20px;
+    &__grid {
+      grid-template-columns: 1fr;
+      grid-template-areas: "a1" "a2" "a3" "a4" "a5" "a6" "a7" "a8";
+    }
+  }
+}
+.issue {
+  display: block;
+  border-radius: $radius;
+  overflow: hidden;
+  transition: transform 0.4s;
+  &:hover {
+    transform: translateY(-6px);
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: $radius;
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* ===== BANNER ===== */
+.banner {
+  padding: 0 40px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+  &__img {
+    width: 100%;
+    border-radius: $radius;
+    height: auto;
+  }
+  &__title {
+    font-weight: 900;
+    font-size: clamp(60px, 12vw, 180px);
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-top: 20px;
+  }
+  @include mobile {
+    padding: 0 20px 60px;
+  }
+}
+
+/* ===== CONNECT ===== */
+.connect {
+  padding: 60px 40px;
+  text-align: center;
+  &__wrap {
+    position: relative;
+    display: inline-block;
+  }
+  &__text {
+    font-weight: 400;
+    font-size: clamp(24px, 4vw, 42px);
+    line-height: 1.2;
+    strong {
+      font-weight: 700;
+    }
+  }
+  &__star {
+    position: absolute;
+    width: 42px;
+    height: auto;
+    &--tl {
+      top: -22px;
+      right: -46px;
+    }
+    &--br {
+      bottom: -22px;
+      left: -46px;
+    }
+  }
+  @include mobile {
+    padding: 40px 20px;
+  }
+}
+
+/* ===== CONTACT ===== */
+.contact {
+  position: relative;
+  padding: 80px 40px 40px;
+  color: $white;
+  overflow: hidden;
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  &__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding-top: clamp(120px, 22vw, 320px);
+  }
+  &__sub-title {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 24px;
+    max-width: 360px;
+  }
+  &__form {
+    display: flex;
+    background: rgba($white, 0.15);
+    border: 1px solid rgba($white, 0.3);
+    border-radius: 100px;
+    padding: 6px;
+    max-width: 360px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 24px;
+    input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: $white;
+      padding: 12px 20px;
+      font-family: $font-display;
+      font-size: 14px;
+      outline: none;
+      &::placeholder {
+        color: rgba($white, 0.6);
+      }
+    }
+    button {
+      background: $white;
+      color: $black;
+      border: none;
+      border-radius: 100px;
+      padding: 12px 24px;
+      font-family: $font-display;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+  }
+  &__socials {
+    display: flex;
+    gap: 16px;
+    a {
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+  &__info {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  &__brand {
+    font-weight: 700;
+    font-size: 14px;
+  }
+  &__phone,
+  &__email {
+    font-size: 14px;
+    opacity: 0.8;
+  }
+  &__copy {
+    font-size: 12px;
+    opacity: 0.5;
+    margin-top: 20px;
+  }
+  @include mobile {
+    padding: 60px 20px 30px;
+    &__inner {
+      flex-direction: column;
+      padding-top: clamp(140px, 40vw, 260px);
+    }
+    &__info {
+      text-align: left;
+    }
+  }
+}

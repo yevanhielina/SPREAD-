@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The SPREAD — Photography Magazine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;700;900&family=The+Nautigal&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+      <div class="header__inner">
+        <a href="#" class="header__logo">SPREAD</a>
+        <nav class="header__nav">
+          <a href="#about" class="header__link">about</a>
+          <a href="#issues" class="header__link">issues</a>
+          <a href="#contact" class="header__link">contact</a>
+          <a href="#" class="header__btn">View collection</a>
+        </nav>
+        <button class="header__burger" id="burger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="about">
+      <h1 class="hero__title">
+        <span class="hero__the">The</span>
+        <img class="hero__spread" src="img/hero-spread.png" alt="SPREAD" />
+      </h1>
+      <p class="hero__desc">
+        <strong>SPREAD</strong> — a magazine where photography is a statement.
+        Each issue features original model shoots, experiments with looks and
+        style, as well as stories behind the scenes: from the idea to the final
+        shot.
+      </p>
+    </section>
+
+    <!-- PRESS BAR -->
+    <section class="press">
+      <img
+        class="press__img"
+        src="img/press-bar.png"
+        alt="As featured in Daily Mail, Vogue, Bazaar, Vanity Fair, GQ"
+      />
+    </section>
+
+    <!-- LATEST ISSUES -->
+    <section class="issues" id="issues">
+      <h2 class="issues__title">LATEST<br />ISSUES</h2>
+      <div class="issues__grid">
+        <a href="#" class="issue" style="grid-area: a1"
+          ><img src="img/issues/num-1.png" alt="Issue 1 Paris"
+        /></a>
+        <a href="#" class="issue" style="grid-area: a2"
+          ><img src="img/issues/photo-pearl.png" alt="Paris issue model"
+        /></a>
+        <a href="#" class="issue" style="grid-area: a3"
+          ><img src="img/issues/photo-coat.png" alt="Tokyo issue model"
+        /></a>
+        <a href="#" class="issue" style="grid-area: a4"
+          ><img src="img/issues/num-2.png" alt="Issue 2 Tokyo"
+        /></a>
+        <a href="#" class="issue" style="grid-area: a5"
+          ><img src="img/issues/num-3.png" alt="Issue 3 Berlin"
+        /></a>
+        <a href="#" class="issue" style="grid-area: a6"
+          ><img src="img/issues/photo-bench.png" alt="Berlin issue model"
+        /></a>
+        <a href="#" class="issue" style="grid-area: a7"
+          ><img src="img/issues/photo-short.png" alt="New York issue model"
+        /></a>
+        <a href="#" class="issue" style="grid-area: a8"
+          ><img src="img/issues/num-4.png" alt="Issue 4 New York"
+        /></a>
+      </div>
+    </section>
+
+    <!-- BANNER -->
+    <section class="banner">
+      <img class="banner__img" src="img/banner-unfold.png" alt="Unfold" />
+      <h2 class="banner__title">THE<br />MOMENT</h2>
+    </section>
+
+    <!-- CONNECT -->
+    <section class="connect">
+      <div class="connect__wrap">
+        <img
+          class="connect__star connect__star--tl"
+          src="img/star.png"
+          alt=""
+        />
+        <p class="connect__text">
+          connect <strong>with</strong><br /><strong>our</strong> studio
+        </p>
+        <img
+          class="connect__star connect__star--br"
+          src="img/star.png"
+          alt=""
+        />
+      </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <footer class="contact" id="contact">
+      <img class="contact__bg" src="img/footer-contact.png" alt="" />
+      <div class="contact__inner">
+        <div class="contact__sub">
+          <p class="contact__sub-title">
+            Subscribe to our updates<br />No spam, just new issues
+          </p>
+          <form class="contact__form" id="subscribeForm">
+            <input type="email" placeholder="Enter your email" required />
+            <button type="submit">Subscribe</button>
+          </form>
+          <div class="contact__socials">
+            <a href="#" aria-label="VK">VK</a>
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Telegram">TG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+          </div>
+        </div>
+        <div class="contact__info">
+          <p class="contact__brand">© SPREAD</p>
+          <p class="contact__phone">8 888 888 8888</p>
+          <p class="contact__email">ppp333ppp444ppp@gmail.com</p>
+          <p class="contact__copy">
+            © 2026 spread magazine, all rights reserved
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
